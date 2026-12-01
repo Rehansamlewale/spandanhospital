@@ -16,7 +16,7 @@ export default function AboutPage({ onOpenAppointment }) {
               <span>/</span>
               <span>About Us</span>
             </div>
-            <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-4">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4">
               Compassionate Healing Backed by Advanced Heart Science
             </h1>
             <p className="text-white/80 text-base md:text-lg">

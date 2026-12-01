@@ -11,8 +11,7 @@ import {
   Mail,
   MapPin,
   Phone,
-  ShieldCheck,
-  Stethoscope
+  ShieldCheck
 } from 'lucide-react';
 import {
   DEPARTMENTS,
@@ -29,7 +28,7 @@ export default function HomePage({ onOpenAppointment }) {
   const currentTab = INFRASTRUCTURE_TABS.find((t) => t.id === activeTab) || INFRASTRUCTURE_TABS[0];
 
   const featuredDept = DEPARTMENTS.find((d) => d.featured);
-  const previewDepts = DEPARTMENTS.filter((d) => !d.featured).slice(0, 4);
+  const previewDepts = DEPARTMENTS.filter((d) => !d.featured).slice(0, 7);
   const previewDoctors = DOCTORS.slice(0, 4);
 
   return (
@@ -67,7 +66,7 @@ export default function HomePage({ onOpenAppointment }) {
               Miraj &amp; Sangli&rsquo;s Cardiac &amp; Superspeciality Hub
             </span>
 
-            <h1 className="text-[2.1rem] sm:text-5xl lg:text-[3.25rem] font-extrabold text-navy-900 leading-[1.12] mb-4 sm:mb-5">
+            <h1 className="text-[1.75rem] sm:text-5xl lg:text-[3.25rem] font-extrabold text-navy-900 leading-[1.14] sm:leading-[1.12] mb-3.5 sm:mb-5">
               Where Every{' '}
               <span className="bg-gradient-to-r from-pulse-600 to-rose-500 bg-clip-text text-transparent">
                 Heartbeat
@@ -279,31 +278,31 @@ export default function HomePage({ onOpenAppointment }) {
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredDept && (
-              <Reveal className="md:col-span-2">
-                <TiltCard className="h-full rounded-3xl border border-medical-600/20 bg-gradient-to-br from-[#f8fbff] to-[#eaf4fd] p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center shadow-sm">
+              <Reveal className="sm:col-span-2">
+                <TiltCard className="h-full rounded-3xl border border-medical-600/20 bg-gradient-to-br from-[#f8fbff] to-[#eaf4fd] p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center shadow-sm">
                   <div className="md:col-span-7 relative z-10">
-                    <div className="w-13 h-13 w-12 h-12 rounded-2xl bg-pulse-50 text-pulse-600 grid place-items-center mb-4">
-                      <HeartPulse className="w-6 h-6" />
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-pulse-50 text-pulse-600 grid place-items-center mb-3.5 sm:mb-4">
+                      <HeartPulse className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
-                    <h3 className="text-2xl font-bold text-navy-900 mb-2">{featuredDept.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">{featuredDept.summary}</p>
-                    <div className="flex flex-wrap gap-2 mb-5">
+                    <h3 className="text-xl sm:text-2xl font-bold text-navy-900 mb-2">{featuredDept.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">{featuredDept.summary}</p>
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4 sm:mb-5">
                       {featuredDept.tags.map((t) => (
-                        <span key={t} className="px-3 py-1 rounded-full bg-white text-slate-700 text-xs font-semibold shadow-sm">
+                        <span key={t} className="px-2.5 sm:px-3 py-1 rounded-full bg-white text-slate-700 text-[11px] sm:text-xs font-semibold shadow-sm">
                           {t}
                         </span>
                       ))}
                     </div>
                     <Link
                       to="/departments#cardiology"
-                      className="inline-flex items-center gap-1.5 font-display font-bold text-sm text-medical-700 hover:gap-2.5 transition-all"
+                      className="inline-flex items-center gap-1.5 font-display font-bold text-xs sm:text-sm text-medical-700 hover:gap-2.5 transition-all"
                     >
                       Explore Heart Institute <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
-                  <div className="md:col-span-5 h-56 md:h-full rounded-2xl overflow-hidden shadow-md">
+                  <div className="md:col-span-5 h-52 md:h-full rounded-2xl overflow-hidden shadow-md">
                     <img
                       src={featuredDept.image}
                       alt={featuredDept.title}
@@ -315,29 +314,37 @@ export default function HomePage({ onOpenAppointment }) {
             )}
 
             {previewDepts.map((dept, i) => (
-              <Reveal key={dept.id} delay={i * 70}>
-                <TiltCard className="h-full rounded-3xl border border-slate-200 bg-white p-7 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition">
-                  <div className="relative z-10">
-                    <div className="w-12 h-12 rounded-2xl bg-medical-100 text-medical-700 grid place-items-center mb-4">
-                      <Stethoscope className="w-6 h-6" />
-                    </div>
-                    <h3 className="text-xl font-bold text-navy-900 mb-2">{dept.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{dept.summary}</p>
+              <Reveal key={dept.id} delay={i * 60}>
+                <TiltCard className="h-full rounded-3xl border border-slate-200 bg-white overflow-hidden flex flex-col shadow-sm hover:shadow-md transition group">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
+                    <img
+                      src={dept.image}
+                      alt={dept.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-950/35 via-transparent to-transparent" />
                   </div>
-                  <div className="relative z-10 pt-2">
-                    <div className="flex flex-wrap gap-1.5 mb-4">
-                      {dept.tags.map((t) => (
-                        <span key={t} className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
-                          {t}
-                        </span>
-                      ))}
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3 relative z-10">
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-bold text-navy-900 mb-1.5">{dept.title}</h3>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{dept.summary}</p>
                     </div>
-                    <Link
-                      to="/departments"
-                      className="inline-flex items-center gap-1.5 font-display font-bold text-sm text-medical-600 hover:gap-2.5 transition-all"
-                    >
-                      Learn More <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    <div className="pt-1">
+                      <div className="flex flex-wrap gap-1.5 mb-3">
+                        {dept.tags.map((t) => (
+                          <span key={t} className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                      <Link
+                        to={`/departments#${dept.id}`}
+                        className="inline-flex items-center gap-1.5 font-display font-bold text-xs sm:text-sm text-medical-600 hover:gap-2.5 transition-all"
+                      >
+                        Learn More <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
                   </div>
                 </TiltCard>
               </Reveal>
@@ -349,7 +356,7 @@ export default function HomePage({ onOpenAppointment }) {
               to="/departments"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full border-2 border-medical-600 text-medical-700 font-display text-sm sm:text-base font-semibold hover:bg-medical-50 active:scale-95 transition whitespace-nowrap"
             >
-              View All 12+ Specialties
+              View All 21 Specialties
               <ArrowRight className="w-4 h-4 shrink-0" />
             </Link>
           </div>

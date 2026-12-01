@@ -35,7 +35,7 @@ export default function ContactPage({ onToast }) {
               <span>/</span>
               <span>Contact Us</span>
             </div>
-            <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-4">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4">
               Location, Emergency Helplines &amp; Inquiries
             </h1>
             <p className="text-white/80 text-base md:text-lg">

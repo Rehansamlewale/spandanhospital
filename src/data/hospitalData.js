@@ -41,6 +41,29 @@ export const STATS = [
   }
 ];
 
+export const DEPARTMENTS_MENU = [
+  { id: 'medicine', label: 'Medicine' },
+  { id: 'laparoscopy', label: 'General & Laparoscopic Surgery' },
+  { id: 'cvts', label: 'CTVS' },
+  { id: 'cardiology', label: 'Cardiology' },
+  { id: 'pediatrics', label: 'Pediatrics' },
+  { id: 'orthopedics', label: 'Orthopedics' },
+  { id: 'neurology', label: 'Neurology' },
+  { id: 'obgyn', label: 'Obs & Gyn' },
+  { id: 'ophthalmology', label: 'Ophthalmology' },
+  { id: 'ent', label: 'ENT' },
+  { id: 'nephrology', label: 'Nephrology' },
+  { id: 'urology', label: 'Urology' },
+  { id: 'neurosurgery', label: 'Neurosurgery' },
+  { id: 'oncology', label: 'Medical & Surgical Oncology' },
+  { id: 'hematology', label: 'Hematology & Hemato-Oncology' },
+  { id: 'dermatology', label: 'Dermatology' },
+  { id: 'diagnostics', label: 'Pathology (Lab)' },
+  { id: 'gastroenterology', label: 'Gastroenterology' },
+  { id: 'plastic-surgery', label: 'Plastic Surgery & Burns' },
+  { id: 'rehab', label: 'Physiotherapy & Dietetics' }
+];
+
 export const DEPARTMENTS = [
   {
     id: 'cardiology',
@@ -57,10 +80,11 @@ export const DEPARTMENTS = [
   {
     id: 'cvts',
     category: 'cardiac',
-    title: 'Cardiothoracic & Vascular Care',
+    title: 'Cardiothoracic & Vascular Care (CTVS)',
     summary:
       'Surgical evaluation for coronary artery bypass (CABG), heart valve repair, peripheral vascular disorders, and emergency thoracic interventions.',
     tags: ['Bypass Care', 'Valve Repair', 'Vascular'],
+    image: '/assets/images/dept-surgery.jpg',
     deptSelect: 'Cardiology & Heart Care'
   },
   {
@@ -70,34 +94,8 @@ export const DEPARTMENTS = [
     summary:
       'Multi-parameter ventilated ICU beds managed round-the-clock by intensivists for cardiac arrest, sepsis, respiratory distress, and trauma stabilization.',
     tags: ['1:3 ICU Nursing', 'Ventilators', 'Telemetry'],
+    image: '/assets/images/icu-facility.jpg',
     deptSelect: 'General Medicine & Critical Care'
-  },
-  {
-    id: 'neurology',
-    category: 'medical',
-    title: 'Neurology & Neurosurgery',
-    summary:
-      'Golden-hour stroke thrombolysis, neuro-trauma ICU, minimally invasive spine surgery, migraine, vertigo, and epilepsy clinics.',
-    tags: ['Stroke Unit', 'Spine Surgery', 'Neuro-ICU'],
-    deptSelect: 'Neurology & Neurosurgery'
-  },
-  {
-    id: 'laparoscopy',
-    category: 'surgical',
-    title: 'General & Laparoscopic Surgery',
-    summary:
-      'Keyhole gallbladder, hernia, appendectomy, GI procedures, and abdominal trauma surgery inside modular sterile operation theatres.',
-    tags: ['Keyhole Surgery', 'Modular OT', 'Fast Recovery'],
-    deptSelect: 'General & Laparoscopic Surgery'
-  },
-  {
-    id: 'orthopedics',
-    category: 'surgical',
-    title: 'Orthopedics & Joint Replacement',
-    summary:
-      '24×7 fracture trauma fixation, total knee & hip replacement, sports injury arthroscopy, and guided physiotherapy rehabilitation.',
-    tags: ['Joint Replacement', 'Trauma Fixation', 'Physio'],
-    deptSelect: 'Orthopedics & Joint Care'
   },
   {
     id: 'medicine',
@@ -106,6 +104,67 @@ export const DEPARTMENTS = [
     summary:
       'Holistic management of diabetes, hypertension, thyroid conditions, infectious fevers, respiratory care, and geriatric wellness.',
     tags: ['Diabetes Clinic', 'Hypertension', 'Internal Medicine'],
+    image: '/assets/images/doctors-team.jpg',
+    deptSelect: 'General Medicine & Critical Care'
+  },
+  {
+    id: 'laparoscopy',
+    category: 'surgical',
+    title: 'General & Laparoscopic Surgery',
+    summary:
+      'Keyhole gallbladder, hernia, appendectomy, GI procedures, and abdominal trauma surgery inside modular sterile operation theatres.',
+    tags: ['Keyhole Surgery', 'Modular OT', 'Fast Recovery'],
+    image: '/assets/images/dept-surgery.jpg',
+    deptSelect: 'General & Laparoscopic Surgery'
+  },
+  {
+    id: 'neurology',
+    category: 'medical',
+    title: 'Neurology & Stroke Care',
+    summary:
+      'Golden-hour stroke thrombolysis, seizure & epilepsy clinic, headache & vertigo evaluation, and neuro-electrophysiology support.',
+    tags: ['Stroke Unit', 'Epilepsy', 'Migraine & Vertigo'],
+    image: '/assets/images/dept-neuro.jpg',
+    deptSelect: 'Neurology & Neurosurgery'
+  },
+  {
+    id: 'neurosurgery',
+    category: 'surgical',
+    title: 'Neurosurgery & Spine Care',
+    summary:
+      'Head & spinal trauma decompression, slip-disc microsurgery, tumor management, and dedicated neuro-intensive care support.',
+    tags: ['Spine Microsurgery', 'Head Trauma', 'Neuro-ICU'],
+    image: '/assets/images/dept-neuro.jpg',
+    deptSelect: 'Neurology & Neurosurgery'
+  },
+  {
+    id: 'orthopedics',
+    category: 'surgical',
+    title: 'Orthopedics & Joint Replacement',
+    summary:
+      '24×7 fracture trauma fixation, total knee & hip replacement, sports injury arthroscopy, and guided physiotherapy rehabilitation.',
+    tags: ['Joint Replacement', 'Trauma Fixation', 'Arthroscopy'],
+    image: '/assets/images/dept-ortho.jpg',
+    deptSelect: 'Orthopedics & Joint Care'
+  },
+  {
+    id: 'pediatrics',
+    category: 'medical',
+    title: 'Pediatrics & Child Wellness',
+    summary:
+      'Comprehensive newborn & pediatric inpatient care, childhood infection management, growth monitoring, and immunization clinics.',
+    tags: ['Child Care', 'Immunization', 'Pediatric OPD'],
+    image: '/assets/images/dept-pediatrics.jpg',
+    deptSelect: 'General Medicine & Critical Care'
+  },
+  {
+    id: 'obgyn',
+    category: 'surgical',
+    title: 'Obstetrics & Gynecology',
+    summary:
+      'Maternal wellness, high-risk pregnancy monitoring, antenatal ultrasound counseling, and minimally invasive laparoscopic gynecology.',
+    tags: ['Maternity Care', 'High-Risk Pregnancy', 'Laparoscopic Gyn'],
+    image: '/assets/images/dept-obgyn.jpg',
     deptSelect: 'General Medicine & Critical Care'
   },
   {
@@ -115,43 +174,108 @@ export const DEPARTMENTS = [
     summary:
       'Led by specialist Dr. Shital Chougule—offering endoscopic sinus surgery (FESS), micro-ear surgery, tonsillectomy, and vertigo care.',
     tags: ['Sinus Endoscopy', 'Micro-Ear', 'Voice Clinic'],
+    image: '/assets/images/doctors-team.jpg',
     deptSelect: 'ENT',
     doctor: 'Dr. Shital Chougule'
   },
   {
     id: 'nephrology',
     category: 'medical',
-    title: 'Nephrology & Urology',
+    title: 'Nephrology & Dialysis Care',
     summary:
-      'Chronic & acute kidney disease care, bedside ICU dialysis support, laser kidney stone lithotripsy, and prostate treatment.',
-    tags: ['Renal Care', 'Stone Laser', 'ICU Dialysis'],
+      'Acute & chronic kidney disease management, hypertension nephropathy care, and bedside ICU renal replacement support.',
+    tags: ['Renal Care', 'ICU Dialysis', 'CKD Clinic'],
+    image: '/assets/images/icu-facility.jpg',
     deptSelect: 'General Medicine & Critical Care'
   },
   {
-    id: 'obgyn',
+    id: 'urology',
     category: 'surgical',
-    title: 'Obstetrics, Gynecology & Pediatrics',
+    title: 'Urology & Stone Clinic',
     summary:
-      'Maternal wellness, high-risk pregnancy monitoring, laparoscopic gynecology, and pediatric outpatient care.',
-    tags: ['Women Care', 'Maternity', 'Pediatrics'],
+      'Minimally invasive laser kidney stone lithotripsy, prostate enlargement treatment, and urinary tract reconstructive procedures.',
+    tags: ['Laser Stone Care', 'Prostate Clinic', 'Endourology'],
+    image: '/assets/images/dept-surgery.jpg',
+    deptSelect: 'General & Laparoscopic Surgery'
+  },
+  {
+    id: 'ophthalmology',
+    category: 'surgical',
+    title: 'Ophthalmology & Eye Care',
+    summary:
+      'Comprehensive vision screening, diabetic retinopathy evaluation, cataract care, and glaucoma management.',
+    tags: ['Diabetic Eye Check', 'Cataract', 'Vision Care'],
+    image: '/assets/images/doctors-team.jpg',
     deptSelect: 'General Medicine & Critical Care'
+  },
+  {
+    id: 'oncology',
+    category: 'medical',
+    title: 'Medical & Surgical Oncology',
+    summary:
+      'Multidisciplinary cancer screening, chemotherapy day-care support, biopsy diagnostics, and surgical oncology consultations.',
+    tags: ['Cancer Screening', 'Day-Care Chemo', 'Onco-Surgery'],
+    image: '/assets/images/dept-diagnostics.jpg',
+    deptSelect: 'General Medicine & Critical Care'
+  },
+  {
+    id: 'hematology',
+    category: 'medical',
+    title: 'Hematology & Hemato-Oncology',
+    summary:
+      'Evaluation and treatment of anemia, coagulation disorders, thrombocytopenia, and specialized blood-related conditions.',
+    tags: ['Blood Disorders', 'Anemia Care', 'Coagulation Lab'],
+    image: '/assets/images/dept-diagnostics.jpg',
+    deptSelect: 'General Medicine & Critical Care'
+  },
+  {
+    id: 'gastroenterology',
+    category: 'medical',
+    title: 'Gastroenterology & Hepatology',
+    summary:
+      'Acidity, ulcer, liver disease, pancreatitis, and gastrointestinal endoscopy & motility evaluation.',
+    tags: ['Liver Care', 'GI Evaluation', 'Digestive Health'],
+    image: '/assets/images/dept-surgery.jpg',
+    deptSelect: 'General Medicine & Critical Care'
+  },
+  {
+    id: 'dermatology',
+    category: 'medical',
+    title: 'Dermatology & Skin Care',
+    summary:
+      'Clinical dermatology for chronic skin allergies, eczema, fungal infections, pediatric skin care, and hair & nail disorders.',
+    tags: ['Skin Allergies', 'Clinical Derm', 'Hair & Nail'],
+    image: '/assets/images/doctors-team.jpg',
+    deptSelect: 'General Medicine & Critical Care'
+  },
+  {
+    id: 'plastic-surgery',
+    category: 'surgical',
+    title: 'Plastic Surgery & Burns Care',
+    summary:
+      'Reconstructive trauma repair, diabetic foot & wound care, scar revision, and acute burn management.',
+    tags: ['Trauma Repair', 'Burns Unit', 'Wound Care'],
+    image: '/assets/images/dept-surgery.jpg',
+    deptSelect: 'General & Laparoscopic Surgery'
   },
   {
     id: 'diagnostics',
     category: 'diagnostics',
-    title: '24×7 Pathology & Radiology',
+    title: 'Pathology (Lab) & Radiology',
     summary:
-      'Automated biochemistry & hematology lab, digital X-ray, ultrasound, 12-lead ECG, 2D Echo, and emergency cardiac biomarkers.',
+      '24×7 automated biochemistry & hematology lab, digital X-ray, ultrasound, 12-lead ECG, 2D Echo, and emergency cardiac biomarkers.',
     tags: ['24×7 Lab', 'Digital X-Ray', '2D Echo'],
+    image: '/assets/images/dept-diagnostics.jpg',
     deptSelect: 'Preventive Health Checkup'
   },
   {
     id: 'rehab',
     category: 'diagnostics',
-    title: 'Cardiac Rehab & Physiotherapy',
+    title: 'Physiotherapy, Rehab & Nutrition',
     summary:
-      'Supervised post-angioplasty mobilization, joint replacement rehab, neuro-physiotherapy, and heart-healthy nutrition counseling.',
-    tags: ['Cardiac Rehab', 'Mobility', 'Nutrition'],
+      'Supervised post-angioplasty mobilization, orthopedic joint rehab, stroke neuro-physiotherapy, and heart-healthy clinical nutrition.',
+    tags: ['Cardiac Rehab', 'Physiotherapy', 'Diet & Nutrition'],
+    image: '/assets/images/dept-physio.jpg',
     deptSelect: 'Orthopedics & Joint Care'
   }
 ];
