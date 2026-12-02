@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Activity, Clock, Mail, MapPin } from 'lucide-react';
 import { HOSPITAL_INFO } from '../data/hospitalData';
 import { PageTransition, Reveal } from '../components/MotionPrimitives';
 
@@ -69,20 +69,12 @@ export default function ContactPage({ onToast }) {
 
                 <div className="flex items-start gap-4">
                   <div className="w-11 h-11 rounded-xl bg-medical-100 text-medical-700 grid place-items-center shrink-0">
-                    <Phone className="w-5 h-5" />
+                    <Activity className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="font-display font-bold text-sm text-navy-900">Emergency &amp; Reception</div>
+                    <div className="font-display font-bold text-sm text-navy-900">24×7 Emergency &amp; Cardiac Care</div>
                     <p className="text-sm text-slate-600">
-                      Emergency / Cardiac Ambulance:{' '}
-                      <a href={`tel:${HOSPITAL_INFO.emergencyPhone.replace(/\s+/g, '')}`} className="text-pulse-600 font-bold">
-                        {HOSPITAL_INFO.emergencyPhone}
-                      </a>
-                      <br />
-                      OPD &amp; Front Desk:{' '}
-                      <a href={`tel:${HOSPITAL_INFO.opdPhone.replace(/\s+/g, '')}`} className="text-medical-600 font-semibold">
-                        {HOSPITAL_INFO.opdPhone}
-                      </a>
+                      Round-the-clock walk-in Cardiac &amp; Trauma Triage, Digital Cath Lab &amp; ICCU on Sangli–Miraj Road.
                     </p>
                   </div>
                 </div>
@@ -180,7 +172,7 @@ export default function ContactPage({ onToast }) {
                   >
                     <option>Book OPD Appointment</option>
                     <option>Cardiology / Cath Lab Second Opinion</option>
-                    <option>Cashless Scheme (MJPJAY / PM-JAY / TPA)</option>
+                    <option>Cashless Scheme (ABARK / PM-JAY / TPA)</option>
                     <option>Preventive Health Checkup Package</option>
                     <option>General Feedback / Support</option>
                   </select>

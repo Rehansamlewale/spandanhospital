@@ -10,7 +10,6 @@ import {
   HeartPulse,
   Mail,
   MapPin,
-  Phone,
   ShieldCheck
 } from 'lucide-react';
 import {
@@ -108,7 +107,7 @@ export default function HomePage({ onOpenAppointment }) {
             <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-xl">
               {[
                 { title: '24×7 Cath Lab', sub: 'Primary PTCA' },
-                { title: 'Cashless Care', sub: 'MJPJAY & TPAs' },
+                { title: 'Cashless Care', sub: 'ABARK & TPAs' },
                 { title: '9-Storey Hub', sub: '12+ Specialties' }
               ].map((pill) => (
                 <div
@@ -171,8 +170,8 @@ export default function HomePage({ onOpenAppointment }) {
       {/* QUICK ACTION STRIP */}
       <section className="relative z-20 -mt-8 sm:-mt-12 px-4">
         <Reveal className="max-w-[1260px] mx-auto bg-white rounded-2xl sm:rounded-3xl shadow-glass border border-slate-200/80 overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
-          <a
-            href={`tel:${HOSPITAL_INFO.emergencyPhone.replace(/\s+/g, '')}`}
+          <Link
+            to="/contact"
             className="p-5 sm:p-6 flex items-start gap-4 bg-gradient-to-br from-pulse-600 to-rose-700 text-white hover:brightness-105 active:scale-[0.99] transition"
           >
             <div className="w-12 h-12 rounded-2xl bg-white/20 grid place-items-center shrink-0">
@@ -181,10 +180,10 @@ export default function HomePage({ onOpenAppointment }) {
             <div>
               <h4 className="font-bold text-white text-base mb-1">24×7 Cardiac Ambulance</h4>
               <p className="text-xs text-white/90 leading-relaxed">
-                Immediate emergency response: {HOSPITAL_INFO.emergencyPhone}
+                Immediate round-the-clock cardiac &amp; trauma emergency care
               </p>
             </div>
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -209,7 +208,7 @@ export default function HomePage({ onOpenAppointment }) {
             <div>
               <h4 className="font-bold text-navy-900 text-base mb-1">Cashless Schemes &amp; TPA</h4>
               <p className="text-xs text-slate-500 leading-relaxed">
-                MJPJAY, PM-JAY, ESIC &amp; major private insurers
+                ABARK, PM-JAY, ESIC &amp; major private insurers
               </p>
             </div>
           </Link>
@@ -533,12 +532,12 @@ export default function HomePage({ onOpenAppointment }) {
                   </div>
                   <div className="flex items-start gap-3.5">
                     <div className="w-11 h-11 rounded-xl bg-medical-100 text-medical-700 grid place-items-center shrink-0">
-                      <Phone className="w-5 h-5" />
+                      <Activity className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="font-display font-bold text-sm text-navy-900">24×7 Helplines</div>
+                      <div className="font-display font-bold text-sm text-navy-900">24×7 Emergency &amp; OPD</div>
                       <p className="text-xs sm:text-sm text-slate-600">
-                        {HOSPITAL_INFO.emergencyPhone} &bull; {HOSPITAL_INFO.opdPhone}
+                        Cath Lab &amp; ICU: Open 24×7 &bull; OPD: Mon–Sat (10 AM – 7 PM)
                       </p>
                     </div>
                   </div>
@@ -609,14 +608,14 @@ export default function HomePage({ onOpenAppointment }) {
               >
                 Book Appointment Now
               </motion.button>
-              <motion.a
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                href={`tel:${HOSPITAL_INFO.emergencyPhone.replace(/\s+/g, '')}`}
-                className="w-full sm:w-auto text-center px-6 py-3.5 min-h-[48px] flex items-center justify-center rounded-full bg-white/15 border border-white/30 text-white font-display font-bold hover:bg-white/25 transition whitespace-nowrap"
-              >
-                Call {HOSPITAL_INFO.emergencyPhone}
-              </motion.a>
+              <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
+                <Link
+                  to="/contact"
+                  className="w-full sm:w-auto text-center px-6 py-3.5 min-h-[48px] flex items-center justify-center rounded-full bg-white/15 border border-white/30 text-white font-display font-bold hover:bg-white/25 transition whitespace-nowrap"
+                >
+                  Contact Front Desk
+                </Link>
+              </motion.div>
             </div>
           </div>
         </Reveal>

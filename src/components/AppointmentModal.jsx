@@ -147,7 +147,7 @@ export default function AppointmentModal({ isOpen, initialDept, initialDoctor, o
                   rows={2}
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  placeholder="Briefly describe your concern or MJPJAY / insurance query..."
+                  placeholder="Briefly describe your concern or ABARK / insurance query..."
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-medical-600 focus:ring-4 focus:ring-medical-100 outline-none transition"
                 />
               </div>

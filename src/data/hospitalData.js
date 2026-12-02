@@ -5,8 +5,6 @@ export const HOSPITAL_INFO = {
   address:
     '225/2/4/1, Sangli–Miraj Road, Near Krutika Apartment (Opp. Reliance Petrol Pump), Chandanwadi, Miraj, Sangli, Maharashtra – 416410',
   shortAddress: 'Sangli–Miraj Rd, Chandanwadi, Miraj – 416410',
-  emergencyPhone: '+91 89837 80203',
-  opdPhone: '+91 79721 21008',
   email: 'spandanhrudayalayscheme@gmail.com',
   mapEmbedUrl:
     'https://maps.google.com/maps?q=Spandan+Hrudayalaya+and+Superspeciality+Hospital,+Chandanwadi,+Miraj,+Maharashtra+416410&t=&z=16&ie=UTF8&iwloc=&output=embed',
@@ -300,7 +298,7 @@ export const DOCTORS = [
     category: 'allied',
     role: 'Endoscopic Sinus Surgery (FESS), Micro-Ear Surgery & Throat Disorders',
     timing: 'Mon – Sat | By Appointment',
-    availability: 'Call +91 79721 21008',
+    availability: 'OPD & Appointment Desk',
     deptSelect: 'ENT'
   },
   {
@@ -374,7 +372,7 @@ export const DOCTORS = [
 export const TESTIMONIALS = [
   {
     quote:
-      'Clean wards, modern ICCU monitoring, and remarkably attentive nursing staff. The cashless MJPJAY scheme desk handled all documentation smoothly without adding stress to our family during my uncle’s angioplasty.',
+      'Clean wards, modern ICCU monitoring, and remarkably attentive nursing staff. The cashless ABARK scheme desk handled all documentation smoothly without adding stress to our family during my uncle’s angioplasty.',
     name: 'Rajendra Deshmukh',
     meta: 'Sangli • Cardiology & Cashless Scheme',
     tag: 'Verified Patient Family'
@@ -481,7 +479,7 @@ export const HEALTH_PACKAGES = [
 ];
 
 export const SCHEMES = [
-  { code: 'MJPJAY', desc: 'Mahatma Jyotirao Phule Jan Arogya Yojana' },
+  { code: 'ABARK', desc: 'Ayushman Bharat – Arogya Karnataka (AB-ArK)' },
   { code: 'PM-JAY', desc: 'Ayushman Bharat Pradhan Mantri Jan Arogya' },
   { code: 'ESIC', desc: "Employees' State Insurance Corporation" },
   { code: 'TPA & Mediclaim', desc: 'Star Health, Chola MS, Universal Sompo & Cashless TPAs' }

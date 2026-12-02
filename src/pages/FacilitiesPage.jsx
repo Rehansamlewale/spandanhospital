@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Phone } from 'lucide-react';
+import { Check, ShieldCheck } from 'lucide-react';
 import { HEALTH_PACKAGES, HOSPITAL_INFO, SCHEMES } from '../data/hospitalData';
 import { PageTransition, Reveal, TiltCard } from '../components/MotionPrimitives';
 import TestimonialsSection from '../components/TestimonialsSection';
@@ -20,7 +20,7 @@ export default function FacilitiesPage({ onOpenAppointment }) {
               Clinical Facilities, Health Packages &amp; Cashless Schemes
             </h1>
             <p className="text-white/80 text-base md:text-lg">
-              From our Digital Flat-Panel Cath Lab and 24×7 ICCU to preventive heart checkups and hassle-free MJPJAY / TPA support.
+              From our Digital Flat-Panel Cath Lab and 24×7 ICCU to preventive heart checkups and hassle-free ABARK / TPA support.
             </p>
           </Reveal>
         </div>
@@ -173,13 +173,13 @@ export default function FacilitiesPage({ onOpenAppointment }) {
                 Keep Aadhaar, Ration/Ayushman Card, or Mediclaim policy details handy for faster pre-authorization.
               </p>
             </div>
-            <a
-              href={`tel:${HOSPITAL_INFO.emergencyPhone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-pulse-600 text-white font-display text-sm font-bold shadow-pulseGlow shrink-0"
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-pulse-600 text-white font-display text-sm font-bold shadow-pulseGlow shrink-0 whitespace-nowrap"
             >
-              <Phone className="w-4 h-4" />
-              Call {HOSPITAL_INFO.emergencyPhone}
-            </a>
+              <ShieldCheck className="w-4 h-4" />
+              Contact Scheme Desk
+            </Link>
           </Reveal>
         </div>
       </section>

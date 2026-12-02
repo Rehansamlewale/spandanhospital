@@ -10,7 +10,7 @@ import {
   Mail,
   MapPin,
   Menu,
-  Phone,
+  ShieldCheck,
   X
 } from 'lucide-react';
 import { DEPARTMENTS_MENU, HOSPITAL_INFO } from '../data/hospitalData';
@@ -85,23 +85,23 @@ export default function Navbar({ onOpenAppointment }) {
       <div className="hidden md:block bg-navy-950 text-white/85 text-xs border-b border-white/10">
         <div className="max-w-[1260px] mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
-            <a
-              href={`tel:${HOSPITAL_INFO.emergencyPhone.replace(/\s+/g, '')}`}
+            <Link
+              to="/contact"
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pulse-600/20 border border-pulse-500/40 text-rose-200 font-semibold hover:bg-pulse-600/30 transition whitespace-nowrap"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pulse-500 opacity-80" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-pulse-500" />
               </span>
-              24×7 Emergency: {HOSPITAL_INFO.emergencyPhone}
-            </a>
-            <a
-              href={`tel:${HOSPITAL_INFO.opdPhone.replace(/\s+/g, '')}`}
+              24×7 Cardiac Emergency &amp; Cath Lab
+            </Link>
+            <Link
+              to="/facilities#schemes"
               className="inline-flex items-center gap-1.5 hover:text-sky-300 transition whitespace-nowrap"
             >
-              <Phone className="w-3.5 h-3.5 shrink-0" />
-              OPD: {HOSPITAL_INFO.opdPhone}
-            </a>
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              ABARK &amp; Cashless Care
+            </Link>
           </div>
           <div className="flex items-center gap-4 min-w-0">
             <a
@@ -449,13 +449,14 @@ export default function Navbar({ onOpenAppointment }) {
                   <CalendarCheck className="w-4 h-4" />
                   Book Appointment
                 </button>
-                <a
-                  href={`tel:${HOSPITAL_INFO.emergencyPhone.replace(/\s+/g, '')}`}
+                <Link
+                  to="/contact#location-map"
+                  onClick={() => setMobileOpen(false)}
                   className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-pulse-600 to-rose-700 text-white font-display font-semibold text-xs sm:text-sm text-center shadow-pulseGlow active:scale-[0.98] transition flex items-center justify-center gap-2"
                 >
-                  <Phone className="w-4 h-4" />
-                  Emergency: {HOSPITAL_INFO.emergencyPhone}
-                </a>
+                  <MapPin className="w-4 h-4" />
+                  24×7 Emergency &amp; Location
+                </Link>
                 <p className="text-[11px] text-center text-slate-500 pt-1">
                   {HOSPITAL_INFO.shortAddress}
                 </p>

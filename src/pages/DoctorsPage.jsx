@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Phone, Search } from 'lucide-react';
-import { DOCTORS, HOSPITAL_INFO } from '../data/hospitalData';
+import { CalendarCheck, Search } from 'lucide-react';
+import { DOCTORS } from '../data/hospitalData';
 import { PageTransition, Reveal, TiltCard } from '../components/MotionPrimitives';
 
 const FILTERS = [
@@ -136,10 +136,14 @@ export default function DoctorsPage({ onOpenAppointment }) {
 
           {filtered.length === 0 && (
             <div className="text-center py-14 text-slate-500">
-              No matching consultants found. Call our OPD reception at{' '}
-              <a href={`tel:${HOSPITAL_INFO.opdPhone.replace(/\s+/g, '')}`} className="text-medical-600 font-bold">
-                {HOSPITAL_INFO.opdPhone}
-              </a>
+              No matching consultants found. Please try clearing the search or book via our{' '}
+              <button
+                type="button"
+                onClick={() => onOpenAppointment()}
+                className="text-medical-600 font-bold underline"
+              >
+                OPD Appointment Desk
+              </button>
               .
             </div>
           )}
@@ -148,16 +152,17 @@ export default function DoctorsPage({ onOpenAppointment }) {
             <div>
               <h3 className="font-bold text-xl text-navy-900 mb-1">Need Exact Today&rsquo;s OPD Timings?</h3>
               <p className="text-sm text-slate-600">
-                Consultant availability may adjust during emergency Cath Lab procedures. Call our OPD reception for live confirmation.
+                Consultant availability may adjust during emergency Cath Lab procedures. Request your preferred slot online for confirmation.
               </p>
             </div>
-            <a
-              href={`tel:${HOSPITAL_INFO.opdPhone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-medical-600 text-white font-display text-sm font-bold hover:bg-medical-700 transition shrink-0"
+            <button
+              type="button"
+              onClick={() => onOpenAppointment()}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-medical-600 text-white font-display text-sm font-bold hover:bg-medical-700 transition shrink-0 whitespace-nowrap"
             >
-              <Phone className="w-4 h-4" />
-              Call {HOSPITAL_INFO.opdPhone}
-            </a>
+              <CalendarCheck className="w-4 h-4" />
+              Request OPD Slot
+            </button>
           </Reveal>
         </div>
       </section>

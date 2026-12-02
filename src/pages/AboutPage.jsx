@@ -144,7 +144,7 @@ export default function AboutPage({ onOpenAppointment }) {
             </p>
             <ul className="space-y-3 mb-7">
               {[
-                'Dedicated Scheme Helpdesk for MJPJAY, PM-JAY & TPA pre-authorizations',
+                'Dedicated Scheme Helpdesk for ABARK, PM-JAY & TPA pre-authorizations',
                 'Infection-controlled Digital Cath Lab & Modular Operation Theatres',
                 '24×7 In-house Pathology Lab, Radiology & Emergency Pharmacy'
               ].map((pt) => (

@@ -57,14 +57,14 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-white/75">
               <li>{HOSPITAL_INFO.address}</li>
               <li>
-                <a href={`tel:${HOSPITAL_INFO.emergencyPhone.replace(/\s+/g, '')}`} className="text-rose-300 font-semibold hover:underline">
-                  Emergency: {HOSPITAL_INFO.emergencyPhone}
-                </a>
+                <Link to="/contact" className="text-rose-300 font-semibold hover:underline">
+                  24×7 Cardiac Emergency &amp; Cath Lab
+                </Link>
               </li>
               <li>
-                <a href={`tel:${HOSPITAL_INFO.opdPhone.replace(/\s+/g, '')}`} className="hover:text-sky-300 transition">
-                  OPD Desk: {HOSPITAL_INFO.opdPhone}
-                </a>
+                <Link to="/facilities#schemes" className="hover:text-sky-300 transition">
+                  ABARK, PM-JAY &amp; Cashless TPA Desk
+                </Link>
               </li>
               <li>
                 <a href={`mailto:${HOSPITAL_INFO.email}`} className="hover:text-sky-300 transition break-all">
