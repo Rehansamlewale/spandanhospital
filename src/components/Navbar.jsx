@@ -124,10 +124,10 @@ export default function Navbar({ onOpenAppointment }) {
 
       {/* Main Glassmorphic Sticky Header */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 border-b ${
+        className={`sticky top-0 z-[70] transition-all duration-300 border-b ${
           scrolled
             ? 'glass-panel border-navy-900/10 shadow-glass'
-            : 'bg-white/92 backdrop-blur-md border-slate-200/80'
+            : 'bg-white/95 backdrop-blur-md border-slate-200/80'
         }`}
       >
         <div className="max-w-[1260px] mx-auto px-3.5 sm:px-6 h-[64px] sm:h-[76px] flex items-center justify-between gap-3">
@@ -196,9 +196,9 @@ export default function Navbar({ onOpenAppointment }) {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 8, scale: 0.98 }}
                         transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[540px] z-[80]"
+                        className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[600px] z-[90]"
                       >
-                        <div className="rounded-3xl bg-white/98 backdrop-blur-xl border border-slate-200/90 shadow-2xl p-5">
+                        <div className="rounded-3xl bg-white border border-slate-200 shadow-[0_24px_60px_rgba(6,24,44,0.18)] p-5">
                           <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                             <span className="font-display text-xs font-extrabold uppercase tracking-wider text-heal-600">
                               Departments &amp; Specialities
@@ -212,7 +212,7 @@ export default function Navbar({ onOpenAppointment }) {
                             </Link>
                           </div>
 
-                          <div className="grid grid-cols-2 gap-x-4 gap-y-1 max-h-[380px] overflow-y-auto pr-1">
+                          <div className="grid grid-cols-2 gap-x-3 gap-y-1 max-h-[70vh] overflow-y-auto pr-1">
                             {DEPARTMENTS_MENU.map((dept) => (
                               <button
                                 key={dept.id}
